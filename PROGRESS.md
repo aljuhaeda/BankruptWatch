@@ -78,5 +78,5 @@ Community Cloud free tier — sleeps after inactivity, wakes on first visit).
 
 ## Next up
 - `requirements.txt` pins are live (`91e6de2`, Cloud runs Python 3.14). Checked live 2026-11-05: page renders, no exception, Predict works, and a slider drag reaches the model (Borrowing dependency = 1.00 returns 6.5%, same as the local model).
-- Optional: make the demo able to flag (for example, load real example companies). Not scheduled.
+- Optional: make the demo able to flag (for example, load real example companies). Not scheduled. Decided 2026-12-07 (Zul left it to Claude): keep the sliders as they are; the app and README already say plainly that the demo can't flag. Revisit only if the portfolio remake wants a demo that shows a flag.
 - Nothing scheduled.
