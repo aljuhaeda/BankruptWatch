@@ -16,10 +16,11 @@ def load_artifacts():
     scaler = joblib.load(os.path.join(MODEL_DIR, "scaler.pkl"))
     feature_names = joblib.load(os.path.join(MODEL_DIR, "feature_names.pkl"))
     feature_medians = joblib.load(os.path.join(MODEL_DIR, "feature_medians.pkl"))
-    return model, scaler, feature_names, feature_medians
+    examples = pd.read_csv(os.path.join(MODEL_DIR, "example_companies.csv"), index_col="csv_row")
+    return model, scaler, feature_names, feature_medians, examples
 
 
-model, scaler, feature_names, feature_medians = load_artifacts()
+model, scaler, feature_names, feature_medians, examples = load_artifacts()
 
 # The 10 features the model weighs most heavily (see model/results.json).
 # Everything else defaults to its training-set median -- 95 financial
@@ -53,6 +54,28 @@ st.warning(
     icon="⚠️",
 )
 
+st.subheader("Real companies")
+st.caption(
+    "Rows from the test set, with all 95 ratios and the real outcome. They were picked to show caught, "
+    "missed and false-alarm cases, so their mix says nothing about how often the model is right. "
+    "The dataset has no company names; the number is the data row in the CSV. A flag needs a probability above 50%."
+)
+row_number = st.selectbox("Example", examples.index, format_func=lambda n: f"Row {n}")
+example = examples.loc[row_number]
+X_example = scaler.transform(pd.DataFrame([example[feature_names]]).astype(float))
+example_probability = model.predict_proba(X_example)[0][1]
+if model.predict(X_example)[0] == 1:
+    st.error(f"⚠️ **Bankruptcy risk flagged** — predicted probability: {example_probability:.1%}")
+else:
+    st.success(f"✅ **No bankruptcy risk flagged** — predicted probability: {example_probability:.1%}")
+st.markdown(
+    "**What really happened:** this company "
+    + ("**went bankrupt**." if example["bankrupt"] == 1 else "**did not go bankrupt**.")
+)
+with st.expander("All 95 ratios"):
+    st.dataframe(example[feature_names].astype(float).rename("value"))
+
+st.divider()
 st.subheader("Key Financial Ratios")
 st.caption(
     "Sliders default to the training dataset's median value for each ratio. With the other 85 ratios "
