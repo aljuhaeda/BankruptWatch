@@ -78,9 +78,9 @@ Community Cloud free tier — sleeps after inactivity, wakes on first visit).
 
 ## Next up
 - `requirements.txt` pins are live (`91e6de2`, Cloud runs Python 3.14). Checked live 2026-11-05: page renders, no exception, Predict works, and a slider drag reaches the model (Borrowing dependency = 1.00 returns 6.5%, same as the local model).
-- Branch `revise-v2` (local): review it, then decide on merging. It adds a "Real companies" picker, so the demo can show a flag; the sliders are unchanged and still cannot.
+- Merged to `main` 2026-12-31: a "Real companies" picker, so the demo can show a flag; the sliders are unchanged and still cannot.
 - `docs/app-screenshot.png` predates the picker.
-- 2026-12-31: branch `revise-v2`. `compare_v2.py` chose model and
+- 2026-12-31: `compare_v2.py` chose model and
   threshold by 5-fold CV on the training part: class-weighted Random
   Forest at 0.465 (mean AP 0.389 vs 0.360 for the shipped recipe). On
   the already-reported test split it tied with the shipped model
@@ -88,4 +88,4 @@ Community Cloud free tier — sleeps after inactivity, wakes on first visit).
   The shipped configuration reproduced (precision 0.4032, recall
   0.5682). Added nine real test rows to the app
   (`compare_v2.py --examples`, seconds); `python test_app.py` checks
-  them against `model.pkl`. Not viewed in a real browser.
+  them against `model.pkl`. Viewed locally in Chrome at 900 and 390 px.
