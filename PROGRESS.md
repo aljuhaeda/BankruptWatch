@@ -79,7 +79,7 @@ Community Cloud free tier — sleeps after inactivity, wakes on first visit).
 ## Next up
 - `requirements.txt` pins are live (`91e6de2`, Cloud runs Python 3.14). Checked live 2026-11-05: page renders, no exception, Predict works, and a slider drag reaches the model (Borrowing dependency = 1.00 returns 6.5%, same as the local model).
 - Merged to `main` 2026-12-31: a "Real companies" picker, so the demo can show a flag; the sliders are unchanged and still cannot.
-- `docs/app-screenshot.png` predates the picker.
+- `docs/app-screenshot.png` retaken from the live demo 2026-12-31, picker included.
 - 2026-12-31: `compare_v2.py` chose model and
   threshold by 5-fold CV on the training part: class-weighted Random
   Forest at 0.465 (mean AP 0.389 vs 0.360 for the shipped recipe). On
